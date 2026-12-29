@@ -1,3 +1,4 @@
+
 name: Build JARVEZ APK
 
 on:
@@ -5,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Get source code
@@ -15,14 +16,18 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y \
-            git zip unzip openjdk-17-jdk \
-            python3-pip autoconf libtool \
-            pkg-config zlib1g-dev libncurses5-dev \
-            libncursesw5-dev libtinfo6 cmake
+            git zip unzip \
+            openjdk-17-jdk \
+            python3-pip \
+            autoconf libtool \
+            pkg-config zlib1g-dev \
+            libncurses5-dev \
+            libncursesw5-dev \
+            cmake libffi-dev libssl-dev
 
       - name: Install Buildozer
         run: |
-          pip3 install --user --break-system-packages buildozer cython
+          pip3 install --user --break-system-packages buildozer cython==0.29.36
 
       - name: Build APK
         run: |
@@ -34,3 +39,4 @@ jobs:
         with:
           name: JARVEZ-APK
           path: bin/*.apk
+          if-no-files-found: error
